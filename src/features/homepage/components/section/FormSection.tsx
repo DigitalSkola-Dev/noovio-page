@@ -9,6 +9,8 @@ import { memo } from "react";
 import { Controller } from "react-hook-form";
 import bgAsset from "../../assets/bg-asset.png";
 
+const CONTACT_EMAIL = "Nia@noovio.co.id";
+
 interface Props {
   form: any;
   isLoading: boolean;
@@ -57,9 +59,15 @@ const FormSection = ({ form, isLoading, onSubmit }: Props) => {
           >
             <div className="flex items-center gap-2.5">
               <Mail className="lg:size-5 size-4 text-[#001D80]" />
-              <span className="text-[#001D80] lg:text-lg text-base">
-                Nia@noovio.co.id
-              </span>
+              {/* email_off/email_on comments stop Cloudflare Email Obfuscation
+                  from rewriting this into a /cdn-cgi/l/email-protection link,
+                  which crawlers report as a 404. */}
+              <span
+                className="text-[#001D80] lg:text-lg text-base hover:underline"
+                dangerouslySetInnerHTML={{
+                  __html: `<!--email_off--><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a><!--email_on-->`,
+                }}
+              />
             </div>
             <div className="flex items-center gap-2.5">
               <Phone className="lg:size-5 size-4 text-[#001D80]" />

@@ -34,6 +34,8 @@ export interface Limit {
   document_size: number;
   storage_limit: string;
   upload_document: number;
+  monthly_chat_queries?: number;
+  daily_chat_queries_per_user?: number;
 }
 
 export interface Service {
