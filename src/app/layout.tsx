@@ -2,6 +2,7 @@ import { Footer, Navbar, Providers } from "@/components/partials";
 import {
   baseOpenGraph,
   baseTwitter,
+  GTM_ID,
   HOME_DESCRIPTION,
   HOME_TITLE,
   SITE_NAME,
@@ -63,6 +64,21 @@ export default function RootLayout({
         />
         <meta name="apple-mobile-web-app-title" content="Noovio" />
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        {/* Production builds only, so `next dev` does not send hits to GA4. */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html:
+                  "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());",
+              }}
+            />
+          </>
+        )}
       </head>
       <body className={cn(onest.className)} suppressHydrationWarning>
         <Providers>
