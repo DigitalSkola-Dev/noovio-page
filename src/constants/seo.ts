@@ -7,7 +7,7 @@ export const SITE_URL = (
 export const SITE_NAME = "Noovio";
 
 /** Google Tag container from the SEO team; it sends data to GA4. */
-export const GTM_ID = "GTM-PL6BXTJP";
+export const GTM_ID = "GTM-M6PX396G";
 
 export const HOME_TITLE =
   "Noovio: Platform Knowledge Management AI Perusahaan (Nio)";
