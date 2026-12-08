@@ -8,18 +8,10 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/constants/seo";
+import { onest } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Onest } from "next/font/google";
 import "./globals.css";
-
-const onest = Onest({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-  preload: true,
-});
 
 // Canonical is set per page, not here: `alternates` set in a layout is
 // inherited by every child page that does not override it.

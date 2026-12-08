@@ -5,6 +5,20 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Fallback for Onest (src/lib/fonts.ts) while the web font loads. Values are
+ * the ones `next/font/google` generated; `localFont` would compute different
+ * ones and shift the text before the font swaps in.
+ */
+@font-face {
+  font-family: "Onest Fallback";
+  src: local("Arial");
+  ascent-override: 92.20%;
+  descent-override: 28.99%;
+  line-gap-override: 0.00%;
+  size-adjust: 105.20%;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
