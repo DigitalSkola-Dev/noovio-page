@@ -5,6 +5,7 @@ import {
   GTM_ID,
   HOME_DESCRIPTION,
   HOME_TITLE,
+  SCHEMA_JSON_LD,
   SITE_NAME,
   SITE_URL,
 } from "@/constants/seo";
@@ -56,6 +57,13 @@ export default function RootLayout({
         />
         <meta name="apple-mobile-web-app-title" content="Noovio" />
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            // Escape `<` so the JSON can never close the script tag early.
+            __html: JSON.stringify(SCHEMA_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
         {/* Production builds only, so `next dev` does not send hits to GA4. */}
         {process.env.NODE_ENV === "production" && (
           <>

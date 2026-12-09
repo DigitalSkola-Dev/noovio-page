@@ -70,3 +70,75 @@ export const pageMetadata = ({
     },
   };
 };
+
+/**
+ * Schema.org JSON-LD from the SEO team, copied as-is from their guide.
+ * URLs are hard-coded to production (not `SITE_URL`) because they name
+ * Noovio's official entity; dev must not announce its own host as Noovio.
+ */
+export const SCHEMA_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://noovio.co.id/#organization",
+      name: "Noovio",
+      legalName: "PT Digitalisasi Talenta Dunia",
+      url: "https://noovio.co.id",
+      description:
+        "Noovio adalah platform knowledge management berbasis AI untuk perusahaan di Indonesia dengan asisten AI bernama Nio.",
+      parentOrganization: {
+        "@type": "Organization",
+        name: "Digital Skola",
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "Indonesia",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        availableLanguage: ["Indonesian", "English"],
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "17:00",
+        },
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://noovio.co.id/#website",
+      url: "https://noovio.co.id",
+      name: "Noovio",
+      inLanguage: "id-ID",
+      publisher: {
+        "@id": "https://noovio.co.id/#organization",
+      },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://noovio.co.id/#software",
+      name: "Noovio & Nio AI Assistant",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, Mobile, Telegram",
+      url: "https://noovio.co.id",
+      inLanguage: "id-ID",
+      description:
+        "Noovio adalah platform knowledge management berbasis AI untuk perusahaan. Asisten AI-nya, Nio, menjawab pertanyaan karyawan langsung dari dokumen internal perusahaan, seperti SOP, katalog, price list, dan manual, lengkap dengan dokumen sumbernya, dan bisa diakses dari HP kapan saja.",
+      featureList: [
+        "Noovio Core",
+        "Nio AI Assistant",
+        "Knowledge Hub",
+        "Unit-Based Access Control",
+        "Noovio Insight",
+        "Team Communication Add-on (Broadcast Channel, Team Chat, Reminder)",
+        "Nio API",
+      ],
+      provider: {
+        "@id": "https://noovio.co.id/#organization",
+      },
+    },
+  ],
+};

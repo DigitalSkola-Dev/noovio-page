@@ -1,0 +1,42 @@
+# Noovio (noovio.co.id)
+
+> Noovio adalah platform knowledge management berbasis AI untuk perusahaan. Asisten AI-nya, Nio, menjawab pertanyaan karyawan langsung dari dokumen internal perusahaan, seperti SOP, katalog, price list, dan manual, lengkap dengan dokumen sumbernya, dan bisa diakses dari HP kapan saja.
+
+Noovio (Noovio by Digital Skola, di bawah naungan PT Digitalisasi Talenta Dunia) membantu perusahaan di Indonesia mengelola dokumen operasional internal agar cepat ditemukan dan akurat di berbagai divisi maupun cabang.
+
+## Produk & Modul Utama
+
+- **Noovio Core**: Fondasi pengelolaan pengetahuan internal perusahaan.
+- **Nio AI Assistant**: Asisten AI Noovio yang menjawab pertanyaan karyawan dari dokumen internal yang diunggah, lengkap dengan rujukan dokumen sumbernya dan mengacu pada tanggal berlaku terbaru jika tercantum di dalam dokumen.
+- **Knowledge Hub**: Pusat penyimpanan dan pengelolaan dokumen internal dalam format PDF, Word, Excel, dan PowerPoint.
+- **Unit-Based Access Control**: Pengaturan hak akses dokumen berdasarkan divisi, unit kerja, atau peran karyawan.
+- **Noovio Insight**: Pemantauan pertanyaan yang sering dicari dan kebutuhan informasi tim.
+- **Team Communication Add-on**: Fitur komunikasi internal tambahan yang mencakup `Broadcast Channel`, `Team Chat`, dan `Reminder`.
+- **Nio API**: Integrasi kemampuan Nio dengan sistem internal perusahaan.
+
+## Akses & Dukungan
+
+- **Akses Pengguna**: Aplikasi Noovio di HP (dengan notifikasi push) dan Telegram.
+- **Layanan Dukungan**: Support via WhatsApp dan email pada hari Senin-Jumat, pukul 09.00-17.00 WIB (kecuali hari libur nasional).
+
+## Keamanan & Infrastruktur Data
+
+- **Server**: Dihosting di infrastruktur Biznet Indonesia.
+- **Enkripsi & Cadangan**: Enkripsi AES-256 dan backup harian.
+- **Privasi AI**: Data yang diproses melalui OpenAI API tidak digunakan untuk melatih model AI dan dihapus otomatis maksimal dalam 30 hari.
+- **Retensi Pasca Kontrak**: Penghapusan data permanen maksimal dalam 30 hari setelah kontrak berakhir.
+- **Opsi Deployment**: Tersedia opsi cloud maupun on-premise dengan license key.
+
+## Solusi Vertikal Industri & Batasan Penggunaan
+
+- **Distribusi & FMCG**: Membantu tim sales lapangan dan gudang mengakses price list terbaru, katalog produk, dan SOP gudang secara cepat. Berfungsi sebagai pelengkap sistem SFA/CRM (tidak mencakup pelacakan GPS, absensi, maupun pencatatan order).
+- **Asuransi**: Membantu jaringan agen dan tim internal mengakses ringkasan polis, syarat klaim, dan panduan produk. Bukan penasihat keuangan dan tidak memberikan rekomendasi produk finansial.
+- **Rumah Sakit & Klinik**: Membantu staf mengakses SOP operasional, alur pendaftaran pasien, dan prosedur administrasi di setiap shift kerja. Hanya mencakup prosedur dan administrasi (tidak digunakan untuk diagnosis, terapi, dosis obat, atau keputusan klinis).
+- **Manufaktur**: Membantu tim pabrik mengakses SOP produksi, maintenance, quality control, dan K3. Hanya membaca dokumen yang diunggah (tidak terhubung langsung ke mesin, sensor, atau sistem produksi).
+- **Otomotif**: Membantu tim bengkel dan operasional mengakses SOP servis, panduan teknis, dan katalog suku cadang.
+- **Multifinance**: Membantu tim cabang mengakses SOP operasional dan prosedur pengajuan kredit internal. Tidak melakukan credit scoring maupun persetujuan pinjaman.
+
+## Tautan Resmi
+
+- Website Utama: https://noovio.co.id
+- Sitemap: https://noovio.co.id/sitemap.xml
