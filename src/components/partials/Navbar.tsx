@@ -28,10 +28,17 @@ const menuItems = [
     href: "#pricing",
   },
   {
+    // WordPress, served separately at /blog on production only
+    label: "Blog",
+    href: "https://noovio.co.id/blog/",
+  },
+  {
     label: "Contact",
     href: "#contact",
   },
 ];
+
+const isExternal = (href: string) => href.startsWith("http");
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -65,28 +72,38 @@ const Navbar = () => {
         <div className="container items-center justify-between relative hidden lg:flex">
           <Logo />
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center">
-            {menuItems.map((item) => (
-              <button
-                key={item.label}
-                className="hover:!bg-muted px-6 py-2.5 rounded-lg font-medium text-muted-foreground hover:text-foreground cursor-pointer"
-                onClick={() => {
-                  const href = item.href!;
-                  if (href.startsWith("/")) {
-                    push(href);
-                    return;
-                  }
+            {menuItems.map((item) =>
+              isExternal(item.href) ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="hover:!bg-muted px-6 py-2.5 rounded-lg font-medium text-muted-foreground hover:text-foreground"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <button
+                  key={item.label}
+                  className="hover:!bg-muted px-6 py-2.5 rounded-lg font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+                  onClick={() => {
+                    const href = item.href!;
+                    if (href.startsWith("/")) {
+                      push(href);
+                      return;
+                    }
 
-                  if (pathname !== "/") {
-                    push("/");
-                    setTimeout(() => handleRedirectScroll(href), 300);
-                  } else {
-                    handleRedirectScroll(href);
-                  }
-                }}
-              >
-                {item.label}
-              </button>
-            ))}
+                    if (pathname !== "/") {
+                      push("/");
+                      setTimeout(() => handleRedirectScroll(href), 300);
+                    } else {
+                      handleRedirectScroll(href);
+                    }
+                  }}
+                >
+                  {item.label}
+                </button>
+              )
+            )}
           </div>
           <Button
             className="h-10 px-8 bg-gradient-to-r from-primary rounded-xl to-primary-accent hover:opacity-90"
@@ -114,27 +131,37 @@ const Navbar = () => {
             </SheetTitle>
           </SheetHeader>
           <div className="p-4 flex flex-col gap-5 h-full overflow-y-auto -mt-10">
-            {menuItems.map((item) => (
-              <button
-                key={item.label}
-                className="!text-sm text-muted-foreground font-medium hover:text-foreground text-start"
-                onClick={() => {
-                  const href = item.href!;
-                  toggleMenu();
+            {menuItems.map((item) =>
+              isExternal(item.href) ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="!text-sm text-muted-foreground font-medium hover:text-foreground text-start"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <button
+                  key={item.label}
+                  className="!text-sm text-muted-foreground font-medium hover:text-foreground text-start"
+                  onClick={() => {
+                    const href = item.href!;
+                    toggleMenu();
 
-                  if (href.startsWith("/")) {
-                    push(href);
-                  } else if (pathname !== "/") {
-                    push("/");
-                    setTimeout(() => handleRedirectScroll(href), 300);
-                  } else {
-                    handleRedirectScroll(href);
-                  }
-                }}
-              >
-                {item.label}
-              </button>
-            ))}
+                    if (href.startsWith("/")) {
+                      push(href);
+                    } else if (pathname !== "/") {
+                      push("/");
+                      setTimeout(() => handleRedirectScroll(href), 300);
+                    } else {
+                      handleRedirectScroll(href);
+                    }
+                  }}
+                >
+                  {item.label}
+                </button>
+              )
+            )}
             <Button
               className="h-10 rounded-lg px-8 bg-gradient-to-r from-primary to-primary-accent text-background hover:opacity-90 !mt-2"
               onClick={handleRedirect}
